@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro-Connect Contact Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        background: #007BFF;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .error {
+        color: red;
+        font-size: 13px;
+    }
+
+    .preview-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f1f1f1;
+        border-radius: 8px;
+    }
+
+    .success {
+        margin-top: 15px;
+        padding: 10px;
+        background: #d4edda;
+        color: #155724;
+        border-radius: 5px;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Contact Us</h2>
+
+<button type="button" onclick="previewData()">Preview</button>
+
+<div class="preview-box">
+    <h3>Preview Result:</h3>
+    <p><strong>Name:</strong> <span id="previewName"></span></p>
+    <p><strong>Email:</strong> <span id="previewEmail"></span></p>
+    <p><strong>Phone:</strong> <span id="previewPhone"></span></p>
+    <p><strong>Message:</strong> <span id="previewMessage"></span></p>
+</div>
+
+<form onsubmit="return handleSubmit()">
+
+    <label>Name:</label>
+    <input type="text" id="name">
+    <span class="error" id="nameError"></span>
+
+    <label>Email:</label>
+    <input type="email" id="email">
+    <span class="error" id="emailError"></span>
+
+    <label>Phone Number:</label>
+    <input type="text" id="phone">
+    <span class="error" id="phoneError"></span>
+
+    <label>Message:</label>
+    <textarea id="message"></textarea>
+    <span class="error" id="messageError"></span>
+
+    <button type="submit">Submit</button>
+</form>
+
+<div class="success" id="successMessage">
+    ✅ Your message has been submitted successfully!
+</div>
+
+</div>
+
+<script>
+function previewData() {
+    document.getElementById("previewName").textContent = document.getElementById("name").value;
+    document.getElementById("previewEmail").textContent = document.getElementById("email").value;
+    document.getElementById("previewPhone").textContent = document.getElementById("phone").value;
+    document.getElementById("previewMessage").textContent = document.getElementById("message").value;
+}
+
+function handleSubmit() {
+    let valid = true;
+
+    document.getElementById("nameError").textContent = "";
+    document.getElementById("emailError").textContent = "";
+    document.getElementById("phoneError").textContent = "";
+    document.getElementById("messageError").textContent = "";
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (name === "") {
+        document.getElementById("nameError").textContent = "Name is required";
+        valid = false;
+    }
+
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Invalid email";
+        valid = false;
+    }
+
+    if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").textContent = "Phone must be 10 digits";
+        valid = false;
+    }
+
+    if (message === "") {
+        document.getElementById("messageError").textContent = "Message is required";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("successMessage").style.display = "block";
+    }
+
+    return false; // prevent page reload
+}
+</script>
+
+</body>
+</html>
